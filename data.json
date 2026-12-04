@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-25T09:34:24.869Z",
+  "updatedAt": "2026-12-04T08:56:27.105Z",
   "settings": {
     "theme": "light",
     "slideDuration": 12,
@@ -117,7 +117,7 @@
       "end": "16:00",
       "name": "Aide-soignant",
       "kind": "Formation qualifiante",
-      "room": "",
+      "room": "4",
       "status": "normal",
       "note": "",
       "from": "",
@@ -136,7 +136,7 @@
       "end": "16:00",
       "name": "Technicien en comptabilité",
       "kind": "Formation qualifiante",
-      "room": "",
+      "room": "3",
       "status": "normal",
       "note": "",
       "from": "",
@@ -170,7 +170,7 @@
       "end": "16:00",
       "name": "Aide familial",
       "kind": "Formation qualifiante",
-      "room": "",
+      "room": "1",
       "status": "normal",
       "note": "",
       "from": "",
@@ -179,13 +179,11 @@
     {
       "id": "c5",
       "days": [
-        1,
-        2,
-        4
+        1
       ],
       "start": "18:00",
       "end": "20:30",
-      "name": "Espagnol",
+      "name": "Espagnol UE5",
       "kind": "Cours du soir",
       "room": "",
       "status": "normal",
@@ -202,7 +200,7 @@
       "end": "12:00",
       "name": "Nouveaux actes infirmiers",
       "kind": "Cours de NAID",
-      "room": "C1",
+      "room": "5",
       "status": "normal",
       "note": "",
       "from": "",
@@ -216,8 +214,38 @@
       "start": "18:00",
       "end": "20:30",
       "name": "Electricité: connaissances de base",
-      "kind": "Cours d'électricité",
+      "kind": "Cours du soir",
       "room": "",
+      "status": "normal",
+      "note": "",
+      "from": "",
+      "to": ""
+    },
+    {
+      "id": "cmx8qu43kc395",
+      "days": [
+        2
+      ],
+      "start": "18:00",
+      "end": "21:15",
+      "name": "Anglais UE3",
+      "kind": "Cours du soir",
+      "room": "1",
+      "status": "normal",
+      "note": "",
+      "from": "",
+      "to": ""
+    },
+    {
+      "id": "cmx8r0r4r2zly",
+      "days": [
+        2
+      ],
+      "start": "18:00",
+      "end": "20:30",
+      "name": "Espagnol- Conversation",
+      "kind": "Cours du soir",
+      "room": "5",
       "status": "normal",
       "note": "",
       "from": "",
@@ -245,9 +273,39 @@
       ],
       "start": "18:00",
       "end": "21:15",
-      "name": "Anglais ",
+      "name": "Anglais UE2",
       "kind": "Cours du soir",
-      "room": "",
+      "room": "6",
+      "status": "normal",
+      "note": "",
+      "from": "",
+      "to": ""
+    },
+    {
+      "id": "cmx8qz5l3oa4h",
+      "days": [
+        4
+      ],
+      "start": "18:00",
+      "end": "20:30",
+      "name": "Anglais- Conversation",
+      "kind": "Cours du soir",
+      "room": "1",
+      "status": "normal",
+      "note": "",
+      "from": "",
+      "to": ""
+    },
+    {
+      "id": "cmx8qzrdsosdy",
+      "days": [
+        4
+      ],
+      "start": "18:00",
+      "end": "20:30",
+      "name": "Espagnol UE1",
+      "kind": "Cours du soir",
+      "room": "5",
       "status": "normal",
       "note": "",
       "from": "",
@@ -276,8 +334,38 @@
       "start": "18:00",
       "end": "20:30",
       "name": "Cuisine italienne familiale",
-      "kind": "Cours de cuisine",
+      "kind": "Cours du soir",
       "room": "",
+      "status": "normal",
+      "note": "",
+      "from": "",
+      "to": ""
+    },
+    {
+      "id": "cmx8qsac6d7y1",
+      "days": [
+        1
+      ],
+      "start": "18:00",
+      "end": "21:15",
+      "name": "Anglais UE1",
+      "kind": "Cours du soir",
+      "room": "6",
+      "status": "normal",
+      "note": "",
+      "from": "",
+      "to": ""
+    },
+    {
+      "id": "cmx8qtblslxdx",
+      "days": [
+        1
+      ],
+      "start": "18:00",
+      "end": "21:15",
+      "name": "Anglais UE4",
+      "kind": "Cours du soir",
+      "room": "1",
       "status": "normal",
       "note": "",
       "from": "",
