@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T08:56:27.105Z",
+  "updatedAt": "2026-12-04T08:58:00.321Z",
   "settings": {
     "theme": "light",
     "slideDuration": 12,
@@ -392,6 +392,11 @@
       "id": "t4",
       "active": true,
       "text": "Toutes nos formations sur *eafcandenne.be*"
+    },
+    {
+      "id": "tmx8r2wro0wrm",
+      "active": true,
+      "text": "Réunion du 4 décembre 2026 à 17h00- Classe 1"
     }
   ]
 }
