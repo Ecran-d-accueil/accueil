@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T08:58:00.321Z",
+  "updatedAt": "2026-12-04T08:59:40.507Z",
   "settings": {
     "theme": "light",
     "slideDuration": 12,
@@ -95,6 +95,26 @@
       "kicker": "",
       "title": "Formation continue",
       "text": "Envie d'évoluer dans vos pratiques?\nDécouvrez nos formations continues",
+      "footerLabel": "",
+      "footerText": "",
+      "qr": "",
+      "qrLabel": "",
+      "image": "",
+      "fit": "contain",
+      "duration": "",
+      "start": "",
+      "end": ""
+    },
+    {
+      "id": "smx8r4tt7iyaz",
+      "active": true,
+      "layout": "classic",
+      "color": "teal",
+      "wide": false,
+      "tag": "À la une",
+      "kicker": "",
+      "title": "Réunion du 4 décembre 2026 à 17h00\nClasse n°1",
+      "text": "",
       "footerLabel": "",
       "footerText": "",
       "qr": "",
@@ -392,11 +412,6 @@
       "id": "t4",
       "active": true,
       "text": "Toutes nos formations sur *eafcandenne.be*"
-    },
-    {
-      "id": "tmx8r2wro0wrm",
-      "active": true,
-      "text": "Réunion du 4 décembre 2026 à 17h00- Classe 1"
     }
   ]
 }
