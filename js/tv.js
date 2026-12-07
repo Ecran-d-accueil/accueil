@@ -55,9 +55,26 @@
   function weekday(d) { return d.getDay() || 7; }
 
   /* ---------- Mise à l'échelle 1920x1080 ---------- */
+  // Réglage manuel optionnel dans l'adresse : ?echelle=90 (en %) pour réduire l'affichage
+  // si la TV coupe les bords (zoom du navigateur ou « surbalayage » de l'image).
+  var MANUAL = (function () {
+    var m = /[?&]echelle=(\d+(?:[.,]\d+)?)/.exec(location.search);
+    var v = m ? parseFloat(m[1].replace(',', '.')) : 100;
+    return Math.min(120, Math.max(50, v)) / 100;
+  })();
   function fit() {
-    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    $('stage').style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+    // visualViewport = la zone réellement visible, même si le navigateur de la TV a zoomé
+    var vv = window.visualViewport;
+    var w = vv ? vv.width : window.innerWidth, h = vv ? vv.height : window.innerHeight;
+    var de = document.documentElement;
+    if (de.clientWidth) w = Math.min(w, de.clientWidth);
+    if (de.clientHeight) h = Math.min(h, de.clientHeight);
+    var s = Math.min(w / 1920, h / 1080) * MANUAL;
+    var st = $('stage');
+    st.style.position = 'fixed';
+    st.style.left = ((vv ? vv.offsetLeft : 0) + w / 2) + 'px';
+    st.style.top = ((vv ? vv.offsetTop : 0) + h / 2) + 'px';
+    st.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
   }
 
   /* ---------- Horloge ---------- */
@@ -386,6 +403,12 @@
   /* ---------- Démarrage ---------- */
   fit();
   window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fit);
+    window.visualViewport.addEventListener('scroll', fit);
+  }
+  setInterval(fit, 5000);   // certains navigateurs de TV changent de taille sans prévenir
   tickClock();
   setInterval(tickClock, 1000);
   setInterval(scheduleLoop, 1000);
