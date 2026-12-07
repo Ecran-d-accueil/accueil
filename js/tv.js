@@ -386,6 +386,22 @@
     track.style.animationDuration = (w / Math.max(30, +data.settings.tickerSpeed || 110)) + 's';
   }
 
+  /* ---------- Mise à jour du site : rechargement automatique ---------- */
+  // Si index.html, tv.js ou tv.css changent sur GitHub, l'écran se recharge tout seul.
+  var codeSig = null;
+  function sig(str) { var h = 5381; for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return str.length + ':' + h; }
+  function checkCode() {
+    var files = ['index.html', 'js/tv.js', 'css/tv.css'];
+    Promise.all(files.map(function (f) {
+      return fetch(f + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; });
+    })).then(function (texts) {
+      if (texts.some(function (t) { return !t; })) return;      // réseau incomplet : on ne décide rien
+      var s = sig(texts.join('\u0000'));
+      if (codeSig && s !== codeSig) { location.reload(); return; }
+      codeSig = s;
+    }).catch(function () { /* hors ligne : on réessaiera */ });
+  }
+
   /* ---------- Chargement ---------- */
   function load() {
     fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
@@ -395,6 +411,7 @@
       })
       .catch(function (e) { console.warn('data.json indisponible', e); if (!data) apply({}); })
       .then(function () {
+        checkCode();
         var m = data ? Math.max(1, +data.settings.refreshMinutes || 2) : 2;
         setTimeout(load, m * 60000);
       });
