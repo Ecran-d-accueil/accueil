@@ -18,7 +18,11 @@
     schedulePageSeconds: 10,
     tickerLabel: 'Infos',
     tickerSpeed: 110,
-    refreshMinutes: 2
+    refreshMinutes: 2,
+    noelTag: "Fin d'année",
+    noelTitle: 'Joyeuses fêtes & *bonne année {année}* !',
+    noelText: "Toute l'équipe de l'EAFC Andenne vous souhaite de belles fêtes de fin d'année.",
+    noelTicker: 'Joyeuses fêtes et bonne année {année} !'
   };
   var DEFAULT_SIGNS = [{ id: 'g1', text: 'Secrétariat', arrow: 'right', active: true }];
   var DEFAULT_FLOORS = [
@@ -116,9 +120,12 @@
     var st = data.settings;
     var themeKey = st.theme;
     if (themeKey !== keys.theme) {
+      if (keys.theme) shownId = null;          // changement de thème : on repart de la 1re annonce (vœux)
       keys.theme = themeKey;
-      var dark = st.theme === 'dark';
-      $('stage').classList.toggle('theme-dark', dark);
+      var noel = st.theme === 'noel';
+      var dark = st.theme === 'dark' || noel;
+      $('stage').classList.toggle('theme-dark', st.theme === 'dark');
+      $('stage').classList.toggle('theme-noel', noel);
       document.body.classList.toggle('dark', dark);
       $('logo').src = dark ? 'assets/logo-white.png' : 'assets/logo.png';
     }
@@ -126,12 +133,21 @@
     if (gk !== keys.signs) { keys.signs = gk; renderSigns(); }
     var fk = JSON.stringify([st.floors, st.showFloors]);
     if (fk !== keys.floors) { keys.floors = fk; renderFloors(); keys.schedule = ''; }
-    var tk = JSON.stringify([data.ticker, st.tickerLabel, st.tickerSpeed]);
+    var tk = JSON.stringify([data.ticker, st.tickerLabel, st.tickerSpeed, st.theme, st.noelTicker]);
     if (tk !== keys.ticker) { keys.ticker = tk; renderTicker(); }
     var sk = JSON.stringify([data.courses, st.scheduleTitle, st.scheduleFooter, st.scheduleEmpty, st.hideFinished, st.showTomorrow, st.scheduleRows]);
     if (sk !== keys.schedule) { keys.schedule = sk; schedPage = 0; autoRows = null; renderSchedule(); }
-    var slk = JSON.stringify([data.slides, st.slideDuration, focusId, Object.keys(images)]);
+    var slk = JSON.stringify([data.slides, st.slideDuration, focusId, Object.keys(images), st.theme, st.noelTag, st.noelTitle, st.noelText]);
     if (slk !== keys.slides) { keys.slides = slk; buildSlides(); }
+  }
+
+  /* ---------- Thème Fêtes : message automatique ---------- */
+  function isNoel() { return data && data.settings.theme === 'noel'; }
+  function festYear() { var n = new Date(); return n.getMonth() === 11 ? n.getFullYear() + 1 : n.getFullYear(); }
+  function withYear(s) { return String(s || '').replace(/\{ann[ée]e\}/gi, festYear()); }
+  function festSlide() {
+    var st = data.settings;
+    return { id: '_noel', layout: 'announce', color: 'dark', tag: withYear(st.noelTag), title: withYear(st.noelTitle), text: withYear(st.noelText) };
   }
 
   /* ---------- À la une ---------- */
@@ -143,6 +159,7 @@
     var list = data.slides.filter(function (s) {
       return s.active !== false && (!s.start || s.start <= t) && (!s.end || s.end >= t);
     });
+    if (isNoel() && (data.settings.noelTitle || data.settings.noelText)) list.unshift(festSlide());
     return list.length ? list : [WELCOME];
   }
 
@@ -203,7 +220,14 @@
     var ps = p ? parseFloat(getComputedStyle(p).fontSize) : 0;
     var guard = 0;
     // 1) titre jusqu'à 84px, 2) texte jusqu'à 28px, 3) titre jusqu'à 48px, 4) texte jusqu'à 22px
-    while ((body.scrollHeight > body.clientHeight + 1 || (t && t.scrollWidth > t.clientWidth + 1)) && guard++ < 60) {
+    var padTop = parseFloat(getComputedStyle(body).paddingTop) || 0;
+    var over = function () {
+      var first = body.firstElementChild;
+      return body.scrollHeight > body.clientHeight + 1 ||
+        (first && first.offsetTop < padTop - 1) ||                       // débordement vers le haut (contenu centré)
+        (t && t.scrollWidth > t.clientWidth + 1);
+    };
+    while (over() && guard++ < 60) {
       if (t && (ts > 84 || t.scrollWidth > t.clientWidth + 1) && ts > 40) { ts -= 4; t.style.fontSize = ts + 'px'; }
       else if (p && ps > 28) { ps -= 2; p.style.fontSize = ps + 'px'; }
       else if (t && ts > 48) { ts -= 4; t.style.fontSize = ts + 'px'; }
@@ -371,6 +395,7 @@
   /* ---------- Bandeau ---------- */
   function renderTicker() {
     var msgs = data.ticker.filter(function (t) { return t && t.active !== false && String(t.text || '').trim(); });
+    if (isNoel() && String(data.settings.noelTicker || '').trim()) msgs.unshift({ text: withYear(data.settings.noelTicker) });
     $('stage').classList.toggle('no-ticker', !msgs.length);
     if (!msgs.length) return;
     $('ticker-label').textContent = data.settings.tickerLabel || 'Infos';
