@@ -26,7 +26,10 @@
     theme: 'light', slideDuration: 12, scheduleTitle: 'Cours du jour',
     scheduleFooter: "Un doute ? L'accueil est là pour vous orienter.",
     scheduleEmpty: "Plus de cours aujourd'hui.", hideFinished: true, showTomorrow: true,
-    scheduleRows: 5, schedulePageSeconds: 10, tickerLabel: 'Infos', tickerSpeed: 110, refreshMinutes: 2
+    scheduleRows: 5, schedulePageSeconds: 10, tickerLabel: 'Infos', tickerSpeed: 110, refreshMinutes: 2,
+    noelTag: "Fin d'année", noelTitle: 'Joyeuses fêtes & *bonne année {année}* !',
+    noelText: "Toute l'équipe de l'EAFC Andenne vous souhaite de belles fêtes de fin d'année.",
+    noelTicker: 'Joyeuses fêtes et bonne année {année} !'
   };
 
   var S = {
@@ -734,7 +737,13 @@
     return '<div class="panel-head"><h1>Textes &amp; réglages</h1></div><p class="lead">Tous les textes fixes de l\'écran et son comportement.</p>' + viewSigns() + viewFloors() +
       '<section class="card"><h2>Apparence</h2><fieldset><legend>Thème de l\'écran</legend><div class="seg">' +
       '<label><input type="radio" name="theme" value="light" data-s="theme"' + (st.theme !== 'dark' ? ' checked' : '') + '>Clair</label>' +
-      '<label><input type="radio" name="theme" value="dark" data-s="theme"' + (st.theme === 'dark' ? ' checked' : '') + '>Sombre</label></div></fieldset>' +
+      '<label><input type="radio" name="theme" value="dark" data-s="theme"' + (st.theme === 'dark' ? ' checked' : '') + '>Sombre</label>' +
+      '<label><input type="radio" name="theme" value="noel" data-s="theme"' + (st.theme === 'noel' ? ' checked' : '') + '>Fêtes de fin d\'année</label></div></fieldset>' +
+      (st.theme === 'noel'
+        ? '<div class="noel-box"><h3>Message de fin d\'année</h3><p class="hint" style="margin:0 0 12px">Affiché automatiquement en première annonce et dans le bandeau tant que ce thème est actif. Écrivez <code>{année}</code> : l\'année qui arrive s\'affiche toute seule. Laissez un champ vide pour le masquer.</p>' +
+          '<div class="grid2">' + setField('noelTag', 'Étiquette', 'text') + setField('noelTicker', 'Message dans le bandeau', 'text') + '</div>' +
+          setField('noelTitle', 'Titre de l\'annonce', 'text') + setField('noelText', 'Texte de l\'annonce', 'textarea') + '</div>'
+        : '') +
       setField('slideDuration', 'Durée par défaut d\'une annonce (secondes)', 'number') + '</section>' +
       '<section class="card"><h2>Bloc « Cours du jour »</h2>' +
       setField('scheduleTitle', 'Titre du bloc', 'text') +
@@ -888,6 +897,7 @@
       if (t.type === 'radio' && !t.checked) return;
       S.data.settings[k] = t.type === 'checkbox' ? t.checked : (t.type === 'number' ? (t.value === '' ? '' : +t.value) : t.value);
       changed();
+      if (k === 'theme') { render(); restoreFocus('input[name=theme]:checked'); }
     }
   });
 

@@ -162,6 +162,10 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .wk-item{font-size:12px;line-height:1.25;padding:4px 6px;border-radius:6px;background:#E2F3F4;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wk-item.x{background:#FDE7F2;text-decoration:line-through}
 
+/* Thème Fêtes */
+.noel-box{background:#F3FAFB;border:1px solid #CFE7EA;border-radius:14px;padding:16px 18px 4px;margin:0 0 18px}
+.noel-box h3{margin:0 0 4px;font-size:16px;color:var(--teal-dk)}
+
 /* Plan des étages */
 .floor-row{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(150px,190px) 38px 38px;gap:10px;align-items:end;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
 .floor-row .field{margin:0}
