@@ -133,7 +133,7 @@ body.dark{background:#121212}
 .layout-announce{background:var(--panel);color:#fff;align-items:center;overflow:hidden}
 .layout-announce::before{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;border:60px solid rgba(255,255,255,.12)}
 .layout-announce::after{content:"";position:absolute;left:-120px;bottom:-160px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.08)}
-.layout-announce .s-body{justify-content:center;padding:72px 80px;position:relative;z-index:1}
+.layout-announce .s-body{align-self:stretch;min-height:0;justify-content:center;justify-content:safe center;padding:72px 80px;position:relative;z-index:1}
 .layout-announce .s-title{font-size:124px}
 .layout-announce .s-tag{background:#fff;color:#111}
 .layout-announce .s-kicker,.layout-announce .s-foot-label{color:rgba(255,255,255,.92)}
@@ -185,3 +185,59 @@ body.dark{background:#121212}
 .t-sep{color:var(--cyan);padding:0 36px}
 .t-item .hl{color:var(--cyan)}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ================= Thème « Fêtes de fin d'année » ================= */
+#stage.theme-noel{
+  --bg:#07343A;--ink:#FFFFFF;--muted:#CFE3E5;--muted-strong:#E8F2F3;--teal-ink:#4FD0DB;--gold:#F2C45A;
+  --card:#FFFFFF;--card-shadow:0 24px 60px rgba(0,0,0,.35);--sched:#03252A;--line-soft:#ECEAE5;
+  background:radial-gradient(1400px 800px at 50% -15%,#0F6670 0%,rgba(15,102,112,0) 70%),linear-gradient(180deg,#07383F 0%,#042A30 100%);
+}
+body.dark{background:#042A30}
+/* neige qui tombe, derrière les blocs */
+#stage.theme-noel::before,#stage.theme-noel::after{content:"";position:absolute;left:0;right:0;top:-1080px;height:2160px;z-index:1;pointer-events:none;background-repeat:repeat}
+#stage.theme-noel::before{opacity:.7;background-size:420px 300px;animation:snowfall 38s linear infinite;
+  background-image:radial-gradient(3px 3px at 20px 30px,#fff 50%,transparent 52%),radial-gradient(2px 2px at 140px 80px,#fff 50%,transparent 52%),radial-gradient(4px 4px at 260px 160px,#fff 50%,transparent 52%),radial-gradient(2px 2px at 380px 40px,#fff 50%,transparent 52%),radial-gradient(3px 3px at 90px 210px,#fff 50%,transparent 52%),radial-gradient(2px 2px at 330px 250px,#fff 50%,transparent 52%)}
+#stage.theme-noel::after{opacity:.45;background-size:640px 460px;animation:snowfall 60s linear infinite;
+  background-image:radial-gradient(6px 6px at 60px 90px,#fff 50%,transparent 52%),radial-gradient(5px 5px at 420px 300px,#fff 50%,transparent 52%),radial-gradient(4px 4px at 250px 420px,#fff 50%,transparent 52%),radial-gradient(7px 7px at 560px 120px,#fff 50%,transparent 52%)}
+@keyframes snowfall{to{transform:translateY(1080px)}}
+#stage.theme-noel .top,#stage.theme-noel #main,#stage.theme-noel .floors,#stage.theme-noel #ticker{z-index:2}
+#stage.theme-noel .decor{position:absolute;inset:0;z-index:1}
+
+/* boules suspendues dans les marges */
+#stage.theme-noel .d-dots{display:none}
+#stage.theme-noel .d-circle-mag,#stage.theme-noel .d-circle-teal,#stage.theme-noel .d-ring{border:0;opacity:1;border-radius:50%;bottom:auto;right:auto}
+#stage.theme-noel .d-circle-mag::before,#stage.theme-noel .d-circle-teal::before,#stage.theme-noel .d-ring::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:2000px;background:rgba(255,255,255,.45);transform:translateX(-50%)}
+#stage.theme-noel .d-circle-mag::after,#stage.theme-noel .d-circle-teal::after,#stage.theme-noel .d-ring::after{content:"";position:absolute;left:50%;top:-10px;width:30%;height:14px;border-radius:4px;background:var(--gold);transform:translateX(-50%)}
+#stage.theme-noel .d-circle-mag{left:40px;top:330px;width:64px;height:64px;background:radial-gradient(circle at 32% 30%,#FF7BBE,#E4097F 55%,#9C0558)}
+#stage.theme-noel .d-ring{left:78px;top:520px;width:40px;height:40px;background:radial-gradient(circle at 32% 30%,#FFE7A8,#F2C45A 55%,#B8861E)}
+#stage.theme-noel .d-circle-teal{left:auto;right:36px;top:300px;width:58px;height:58px;background:radial-gradient(circle at 32% 30%,#9FF1F7,#4FD0DB 50%,#0A7C86)}
+
+/* textes des blocs blancs restent foncés */
+#stage.theme-noel #featured,#stage.theme-noel .floors{color:#111;--ink:#111;--muted:#4A4A4A;--muted-strong:#333;--teal-ink:#088C98}
+#stage.theme-noel #featured .layout-announce{color:#fff}
+
+/* secrétariat : pastille blanche, flèche bleu canard */
+#stage.theme-noel .sign{background:#fff;color:#07343A;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+#stage.theme-noel .sign-arrow{background:var(--teal);color:#fff}
+
+/* cours du jour : liseré doré */
+#stage.theme-noel #schedule{box-shadow:inset 0 0 0 2px rgba(242,196,90,.55),0 24px 60px rgba(0,0,0,.35)}
+#stage.theme-noel .sched-head h2::after{content:"";display:inline-block;width:26px;height:26px;margin-left:14px;vertical-align:2px;background:var(--gold);
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+
+/* panneau « Classique » : sapin + étoile */
+#stage.theme-noel .s-side .sh{display:none}
+#stage.theme-noel .s-side::before{content:"";position:absolute;left:50%;top:44px;width:190px;height:196px;transform:translateX(-50%);
+  background:radial-gradient(circle at 46% 40%,#E4097F 0 7px,transparent 8px),radial-gradient(circle at 60% 62%,#F2C45A 0 7px,transparent 8px),radial-gradient(circle at 36% 72%,#4FD0DB 0 7px,transparent 8px),radial-gradient(circle at 55% 22%,#F2C45A 0 6px,transparent 7px),radial-gradient(circle at 70% 84%,#E4097F 0 7px,transparent 8px),#fff;
+  clip-path:polygon(50% 0,70% 30%,60% 30%,82% 58%,70% 58%,96% 90%,57% 90%,57% 100%,43% 100%,43% 90%,4% 90%,30% 58%,18% 58%,40% 30%,30% 30%)}
+#stage.theme-noel .s-side::after{content:"";position:absolute;left:50%;top:14px;width:52px;height:52px;transform:translateX(-50%);background:var(--gold);
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+#stage.theme-noel .s-side:not(.has-qr)::before{top:150px;width:250px;height:300px}
+#stage.theme-noel .s-side:not(.has-qr)::after{top:108px;width:66px;height:66px}
+
+/* annonce : mot en évidence doré */
+#stage.theme-noel .layout-announce .hl{color:var(--gold)}
+
+/* bandeau défilant */
+#stage.theme-noel #ticker{background:#021C20}
+#stage.theme-noel .t-sep{color:var(--gold)}
